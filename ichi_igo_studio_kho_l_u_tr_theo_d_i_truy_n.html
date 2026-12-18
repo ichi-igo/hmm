@@ -1,0 +1,2424 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ichi-Igo Studio — Kho Lưu Trữ & Theo Dõi Truyện</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Nunito:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-main: 'Be Vietnam Pro', 'Nunito', 'Roboto', Arial, sans-serif;
+
+      /* Light Mode Base */
+      --bg-page: #fdf8fa;
+      --bg-surface: #ffffff;
+      --bg-surface-soft: #faf2f6;
+      --bg-elevated: #ffffff;
+      --bg-input: #f8eff3;
+      --border-subtle: rgba(219, 112, 147, 0.16);
+      --border-strong: rgba(219, 112, 147, 0.34);
+      --text-primary: #271b22;
+      --text-secondary: #624e59;
+      --text-muted: #937d89;
+      --shadow-sm: 0 2px 10px rgba(45, 20, 35, 0.04);
+      --shadow-md: 0 10px 28px rgba(45, 20, 35, 0.07);
+      --shadow-lg: 0 18px 44px rgba(45, 20, 35, 0.12);
+
+      /* Mood Theme: Pastel Pink (Default) */
+      --accent: #e56b96;
+      --accent-hover: #d45280;
+      --accent-soft: #fce8f0;
+      --accent-softer: #fff4f8;
+      --accent-text: #a8325d;
+      --accent-border: rgba(229, 107, 150, 0.35);
+      --accent-glow: rgba(229, 107, 150, 0.22);
+      --accent-on: #ffffff;
+
+      /* Status & Rating Accents */
+      --r18-bg: #ffe6ec;
+      --r18-text: #c2274b;
+      --r18-border: rgba(194, 39, 75, 0.26);
+      --gen-bg: #e7f6ef;
+      --gen-text: #1c7c54;
+      --gen-border: rgba(28, 124, 84, 0.24);
+    }
+
+    html[data-mode="dark"] {
+      --bg-page: #131015;
+      --bg-surface: #1c1720;
+      --bg-surface-soft: #241e29;
+      --bg-elevated: #26202c;
+      --bg-input: #251f2b;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #f5edf2;
+      --text-secondary: #c4b5bf;
+      --text-muted: #8e7e89;
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.38);
+      --shadow-lg: 0 22px 50px rgba(0, 0, 0, 0.55);
+
+      --r18-bg: rgba(244, 63, 94, 0.16);
+      --r18-text: #fda4af;
+      --r18-border: rgba(253, 164, 175, 0.28);
+      --gen-bg: rgba(52, 211, 153, 0.15);
+      --gen-text: #6ee7b7;
+      --gen-border: rgba(110, 231, 183, 0.26);
+    }
+
+    /* Mood Palettes */
+    html[data-mood="pink"] {
+      --accent: #e56b96;
+      --accent-hover: #d45280;
+      --accent-soft: #fce8f0;
+      --accent-softer: #fff5f9;
+      --accent-text: #a8325d;
+      --accent-border: rgba(229, 107, 150, 0.36);
+      --accent-glow: rgba(229, 107, 150, 0.22);
+    }
+    html[data-mode="dark"][data-mood="pink"] {
+      --bg-page: #151014;
+      --bg-surface: #1e171d;
+      --bg-surface-soft: #271e25;
+      --bg-input: #281f26;
+      --accent: #f48fb1;
+      --accent-hover: #f06292;
+      --accent-soft: rgba(244, 143, 177, 0.16);
+      --accent-softer: rgba(244, 143, 177, 0.08);
+      --accent-text: #f8bbd0;
+      --accent-border: rgba(244, 143, 177, 0.32);
+    }
+
+    html[data-mood="red"] {
+      --bg-page: #fdf7f7;
+      --bg-surface-soft: #fbf0f0;
+      --bg-input: #f9ecec;
+      --accent: #dc4c58;
+      --accent-hover: #c53844;
+      --accent-soft: #fde8ea;
+      --accent-softer: #fff5f6;
+      --accent-text: #a12530;
+      --accent-border: rgba(220, 76, 88, 0.35);
+      --accent-glow: rgba(220, 76, 88, 0.22);
+    }
+    html[data-mode="dark"][data-mood="red"] {
+      --bg-page: #161011;
+      --bg-surface: #201719;
+      --bg-surface-soft: #291d20;
+      --bg-input: #2a1e21;
+      --accent: #f2747e;
+      --accent-hover: #e85864;
+      --accent-soft: rgba(242, 116, 126, 0.16);
+      --accent-softer: rgba(242, 116, 126, 0.08);
+      --accent-text: #fda4af;
+      --accent-border: rgba(242, 116, 126, 0.32);
+    }
+
+    html[data-mood="orange"] {
+      --bg-page: #fdf9f5;
+      --bg-surface-soft: #fbf2ea;
+      --bg-input: #f9efe5;
+      --accent: #e87a3e;
+      --accent-hover: #d46528;
+      --accent-soft: #feede2;
+      --accent-softer: #fff7f2;
+      --accent-text: #a64614;
+      --accent-border: rgba(232, 122, 62, 0.35);
+      --accent-glow: rgba(232, 122, 62, 0.22);
+    }
+    html[data-mode="dark"][data-mood="orange"] {
+      --bg-page: #16120e;
+      --bg-surface: #201a15;
+      --bg-surface-soft: #29211b;
+      --bg-input: #2a221c;
+      --accent: #f59e67;
+      --accent-hover: #eb8648;
+      --accent-soft: rgba(245, 158, 103, 0.16);
+      --accent-softer: rgba(245, 158, 103, 0.08);
+      --accent-text: #fdba8c;
+      --accent-border: rgba(245, 158, 103, 0.32);
+    }
+
+    html[data-mood="yellow"] {
+      --bg-page: #fdfbf4;
+      --bg-surface-soft: #faf5e6;
+      --bg-input: #f7f1de;
+      --accent: #d99b1e;
+      --accent-hover: #c08410;
+      --accent-soft: #fef3d4;
+      --accent-softer: #fffaf0;
+      --accent-text: #8c5e08;
+      --accent-border: rgba(217, 155, 30, 0.36);
+      --accent-glow: rgba(217, 155, 30, 0.22);
+    }
+    html[data-mode="dark"][data-mood="yellow"] {
+      --bg-page: #15130d;
+      --bg-surface: #1f1c14;
+      --bg-surface-soft: #28241a;
+      --bg-input: #29251a;
+      --accent: #f2c14e;
+      --accent-hover: #e5b035;
+      --accent-soft: rgba(242, 193, 78, 0.16);
+      --accent-softer: rgba(242, 193, 78, 0.08);
+      --accent-text: #fde08d;
+      --accent-border: rgba(242, 193, 78, 0.32);
+    }
+
+    html[data-mood="purple"] {
+      --bg-page: #faf8fd;
+      --bg-surface-soft: #f3effb;
+      --bg-input: #efeaf9;
+      --accent: #8e6ce6;
+      --accent-hover: #7854d4;
+      --accent-soft: #efe9fc;
+      --accent-softer: #f8f5ff;
+      --accent-text: #593aa8;
+      --accent-border: rgba(142, 108, 230, 0.35);
+      --accent-glow: rgba(142, 108, 230, 0.22);
+    }
+    html[data-mode="dark"][data-mood="purple"] {
+      --bg-page: #131118;
+      --bg-surface: #1c1924;
+      --bg-surface-soft: #252130;
+      --bg-input: #262231;
+      --accent: #b39ddb;
+      --accent-hover: #9f82d1;
+      --accent-soft: rgba(179, 157, 219, 0.16);
+      --accent-softer: rgba(179, 157, 219, 0.08);
+      --accent-text: #d1c4e9;
+      --accent-border: rgba(179, 157, 219, 0.32);
+    }
+
+    html[data-mood="green"] {
+      --bg-page: #f6fbf8;
+      --bg-surface-soft: #ebf6f0;
+      --bg-input: #e5f2eb;
+      --accent: #3da374;
+      --accent-hover: #2d8a5f;
+      --accent-soft: #e1f5ec;
+      --accent-softer: #f2fbf7;
+      --accent-text: #1f6b48;
+      --accent-border: rgba(61, 163, 116, 0.35);
+      --accent-glow: rgba(61, 163, 116, 0.22);
+    }
+    html[data-mode="dark"][data-mood="green"] {
+      --bg-page: #0f1512;
+      --bg-surface: #16201b;
+      --bg-surface-soft: #1e2b24;
+      --bg-input: #1f2c25;
+      --accent: #68cc9d;
+      --accent-hover: #50b887;
+      --accent-soft: rgba(104, 204, 157, 0.16);
+      --accent-softer: rgba(104, 204, 157, 0.08);
+      --accent-text: #a7f3d0;
+      --accent-border: rgba(104, 204, 157, 0.32);
+    }
+
+    html[data-mood="blue"] {
+      --bg-page: #f5f9fd;
+      --bg-surface-soft: #eaf2fb;
+      --bg-input: #e4eef9;
+      --accent: #4a8fe7;
+      --accent-hover: #3578d1;
+      --accent-soft: #e3effd;
+      --accent-softer: #f2f8ff;
+      --accent-text: #22589e;
+      --accent-border: rgba(74, 143, 231, 0.35);
+      --accent-glow: rgba(74, 143, 231, 0.22);
+    }
+    html[data-mode="dark"][data-mood="blue"] {
+      --bg-page: #0f1318;
+      --bg-surface: #161d25;
+      --bg-surface-soft: #1e2732;
+      --bg-input: #1f2833;
+      --accent: #7ab3f5;
+      --accent-hover: #5e9ee8;
+      --accent-soft: rgba(122, 179, 245, 0.16);
+      --accent-softer: rgba(122, 179, 245, 0.08);
+      --accent-text: #bfdbfe;
+      --accent-border: rgba(122, 179, 245, 0.32);
+    }
+
+    html[data-mood="brown"] {
+      --bg-page: #fbf8f5;
+      --bg-surface-soft: #f4ede6;
+      --bg-input: #efe6dd;
+      --accent: #9c6b4e;
+      --accent-hover: #83553a;
+      --accent-soft: #f3e7dd;
+      --accent-softer: #faf5f0;
+      --accent-text: #69422b;
+      --accent-border: rgba(156, 107, 78, 0.35);
+      --accent-glow: rgba(156, 107, 78, 0.22);
+    }
+    html[data-mode="dark"][data-mood="brown"] {
+      --bg-page: #151210;
+      --bg-surface: #1f1a17;
+      --bg-surface-soft: #29221e;
+      --bg-input: #2a231f;
+      --accent: #c8987a;
+      --accent-hover: #b58364;
+      --accent-soft: rgba(200, 152, 122, 0.16);
+      --accent-softer: rgba(200, 152, 122, 0.08);
+      --accent-text: #e6c6b2;
+      --accent-border: rgba(200, 152, 122, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.55;
+      font-size: 14.5px;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      box-shadow: 0 6px 16px var(--accent-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Mood Dots Picker */
+    .mood-picker {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      background: var(--bg-surface-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+    }
+
+    .mood-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      position: relative;
+    }
+
+    .mood-dot:hover {
+      transform: scale(1.16);
+    }
+
+    .mood-dot.active {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 3.5px var(--accent);
+    }
+
+    .icon-btn {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: var(--bg-surface-soft);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.18s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-softer);
+      color: var(--accent-text);
+    }
+
+    .btn-primary {
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 13.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 6px 16px var(--accent-glow);
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 0 11px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--bg-surface-soft);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      transition: all 0.18s ease;
+    }
+
+    .sync-badge:hover {
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #9ca3af;
+    }
+    .sync-dot.connected { background: #22c55e; box-shadow: 0 0 8px rgba(34, 197, 94, 0.5); }
+    .sync-dot.syncing { background: #f59e0b; animation: pulse 1s infinite; }
+    .sync-dot.error { background: #ef4444; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 22px 20px 64px;
+    }
+
+    /* Top Section Tabs (Tất cả / General / R18) + Stats Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .section-tabs {
+      display: inline-flex;
+      background: var(--bg-surface);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+      gap: 4px;
+    }
+
+    .section-tab {
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+
+    .section-tab:hover {
+      color: var(--text-primary);
+      background: var(--bg-surface-soft);
+    }
+
+    .section-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 12px var(--accent-glow);
+    }
+
+    .section-tab .tab-count {
+      font-size: 11.5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(125, 125, 125, 0.14);
+      font-weight: 600;
+    }
+
+    .section-tab.active .tab-count {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
+    .stats-strip {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .stat-pill {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-pill strong {
+      color: var(--accent-text);
+      font-weight: 700;
+    }
+
+    /* Filter Panel */
+    .filter-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 13px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 36px 0 38px;
+      border-radius: 11px;
+      background: var(--bg-input);
+      border: 1px solid transparent;
+      color: var(--text-primary);
+      font-size: 13.5px;
+      transition: all 0.18s ease;
+    }
+
+    .search-input:focus {
+      outline: none;
+      background: var(--bg-surface);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 10px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-search.visible {
+      display: flex;
+    }
+
+    .sort-select {
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 11px;
+      background: var(--bg-input);
+      border: 1px solid transparent;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .sort-select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .filter-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      min-width: 78px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .chip-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      padding: 5px 11px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 500;
+      background: var(--bg-surface-soft);
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.16s ease;
+    }
+
+    .filter-chip:hover {
+      background: var(--accent-softer);
+      color: var(--accent-text);
+      border-color: var(--accent-border);
+    }
+
+    .filter-chip.active {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border-color: var(--accent-border);
+      font-weight: 600;
+    }
+
+    .tag-cloud-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+      border-top: 1px dashed var(--border-subtle);
+    }
+
+    .tag-filter-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: var(--bg-surface-soft);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      transition: all 0.15s ease;
+    }
+
+    .tag-filter-pill:hover {
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+    }
+
+    .tag-filter-pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: 500;
+    }
+
+    .reset-filters-btn {
+      font-size: 12px;
+      color: var(--accent-text);
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      margin-left: auto;
+    }
+
+    /* Story Grid */
+    .results-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+
+    /* Story Card */
+    .story-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      position: relative;
+    }
+
+    .story-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent-border);
+    }
+
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badges-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge-category {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-category.r18 {
+      background: var(--r18-bg);
+      color: var(--r18-text);
+      border: 1px solid var(--r18-border);
+    }
+
+    .badge-category.general {
+      background: var(--gen-bg);
+      color: var(--gen-text);
+      border: 1px solid var(--gen-border);
+    }
+
+    .badge-words {
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-surface-soft);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .card-quick-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .card-icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 14px;
+      transition: all 0.15s ease;
+    }
+
+    .card-icon-btn:hover {
+      background: var(--bg-surface-soft);
+      color: var(--text-primary);
+    }
+
+    .card-icon-btn.fav-active {
+      color: #f43f5e;
+      background: rgba(244, 63, 94, 0.1);
+    }
+
+    /* Clickable Bold Title Link */
+    .story-title-link {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-decoration: none;
+      line-height: 1.4;
+      transition: color 0.16s ease;
+      word-break: break-word;
+    }
+
+    .story-title-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .story-title-link .ext-arrow {
+      font-size: 12.5px;
+      color: var(--accent);
+      opacity: 0.75;
+      flex-shrink: 0;
+    }
+
+    .story-title-nolink {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    /* Tags under title */
+    .story-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .story-tag {
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .story-tag:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Short Summary */
+    .story-summary {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .story-summary.expanded {
+      -webkit-line-clamp: unset;
+    }
+
+    .expand-summary-btn {
+      font-size: 12px;
+      color: var(--accent-text);
+      font-weight: 600;
+      margin-top: 4px;
+      display: inline-block;
+    }
+
+    /* Card Footer */
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      margin-top: auto;
+    }
+
+    .status-pill-select {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--bg-surface-soft);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      transition: all 0.15s ease;
+    }
+
+    .status-pill-select:hover {
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+    }
+
+    .card-domain {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      max-width: 150px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Empty State */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 54px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 20px;
+    }
+
+    .empty-icon {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    .empty-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .empty-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      max-width: 420px;
+      margin: 0 auto 16px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 12, 16, 0.55);
+      backdrop-filter: blur(5px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      padding: 22px 24px;
+      animation: modalIn 0.2s ease;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--bg-surface-soft);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .modal-close:hover {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--bg-input);
+      border: 1px solid transparent;
+      color: var(--text-primary);
+      font-size: 13.5px;
+      transition: all 0.16s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      background: var(--bg-surface);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    textarea.form-control {
+      min-height: 82px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .radio-pills {
+      display: flex;
+      gap: 8px;
+    }
+
+    .radio-pill {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--bg-input);
+      border: 1.5px solid transparent;
+      text-align: center;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+
+    .radio-pill.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .btn-secondary {
+      height: 38px;
+      padding: 0 15px;
+      border-radius: 10px;
+      background: var(--bg-surface-soft);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+
+    .btn-secondary:hover {
+      color: var(--text-primary);
+    }
+
+    .btn-danger {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.12);
+      color: #ef4444;
+      font-weight: 600;
+      font-size: 13px;
+      margin-right: auto;
+    }
+
+    /* Gist Sync Info Box */
+    .info-callout {
+      background: var(--accent-softer);
+      border: 1px solid var(--accent-border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .sync-actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 6px;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--accent-border);
+      border-left: 4px solid var(--accent);
+      padding: 11px 15px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: toastIn 0.2s ease;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner { padding: 10px 14px; }
+      .container { padding: 16px 14px 56px; }
+      .form-row-2 { grid-template-columns: 1fr; }
+      .sync-actions-grid { grid-template-columns: 1fr; }
+      .story-grid { grid-template-columns: 1fr; }
+      .filter-label { min-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">🍓</div>
+        <div>
+          <div class="brand-title">Ichi-Igo Studio</div>
+          <div class="brand-subtitle">Kho lưu trữ &amp; theo dõi link truyện cá nhân</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Mood Theme Selector -->
+        <div class="mood-picker" title="Chọn màu tâm trạng">
+          <button type="button" class="mood-dot active" data-mood="pink" style="background:#e56b96" title="Hồng Pastel (Mặc định)"></button>
+          <button type="button" class="mood-dot" data-mood="red" style="background:#dc4c58" title="Đỏ Ruby"></button>
+          <button type="button" class="mood-dot" data-mood="orange" style="background:#e87a3e" title="Cam Đào"></button>
+          <button type="button" class="mood-dot" data-mood="yellow" style="background:#d99b1e" title="Vàng Nắng"></button>
+          <button type="button" class="mood-dot" data-mood="purple" style="background:#8e6ce6" title="Tím Lavender"></button>
+          <button type="button" class="mood-dot" data-mood="green" style="background:#3da374" title="Xanh Lá Bạc Hà"></button>
+          <button type="button" class="mood-dot" data-mood="blue" style="background:#4a8fe7" title="Xanh Dương Mây"></button>
+          <button type="button" class="mood-dot" data-mood="brown" style="background:#9c6b4e" title="Nâu Ấm Cacao"></button>
+        </div>
+
+        <!-- Dark/Light Toggle -->
+        <button type="button" class="icon-btn" id="modeToggleBtn" title="Đổi giao diện Sáng / Tối">
+          <span id="modeIcon">🌙</span>
+          <span id="modeText">Tối</span>
+        </button>
+
+        <!-- GitHub Gist Sync Button -->
+        <button type="button" class="sync-badge" id="openSyncBtn" title="Đồng bộ đa thiết bị qua GitHub Gist">
+          <span class="sync-dot" id="syncDot"></span>
+          <span id="syncLabel">Gist Sync</span>
+        </button>
+
+        <!-- Add Story Button -->
+        <button type="button" class="btn-primary" id="openAddModalBtn">
+          <span>＋</span>
+          <span>Thêm truyện</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Top Section Tabs & Quick Stats -->
+    <div class="top-bar">
+      <div class="section-tabs" role="tablist">
+        <button type="button" class="section-tab active" data-section="all">
+          <span>✨ Tất cả</span>
+          <span class="tab-count" id="countAll">0</span>
+        </button>
+        <button type="button" class="section-tab" data-section="General">
+          <span>🌿 General</span>
+          <span class="tab-count" id="countGeneral">0</span>
+        </button>
+        <button type="button" class="section-tab" data-section="R18">
+          <span>🔞 R18</span>
+          <span class="tab-count" id="countR18">0</span>
+        </button>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-pill">❤️ Yêu thích: <strong id="statFav">0</strong></div>
+        <div class="stat-pill">📖 Đang đọc: <strong id="statReading">0</strong></div>
+        <div class="stat-pill">✅ Hoàn thành: <strong id="statCompleted">0</strong></div>
+      </div>
+    </div>
+
+    <!-- Search & Multi-Filter Panel -->
+    <section class="filter-panel" aria-label="Bộ lọc tìm kiếm truyện">
+      <div class="search-row">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" class="search-input" placeholder="Tìm theo tên truyện, tag, nội dung tóm tắt hoặc link..." />
+          <button type="button" id="clearSearchBtn" class="clear-search" title="Xóa tìm kiếm">✕</button>
+        </div>
+
+        <select id="sortSelect" class="sort-select" title="Sắp xếp danh sách">
+          <option value="newest">Mới thêm gần đây</option>
+          <option value="updated">Mới cập nhật</option>
+          <option value="title_asc">Tên truyện (A → Z)</option>
+          <option value="words_asc">Số từ (Ít → Nhiều)</option>
+          <option value="words_desc">Số từ (Nhiều → Ít)</option>
+        </select>
+      </div>
+
+      <div class="filter-groups">
+        <!-- Status Filter with Cute Icons -->
+        <div class="filter-row">
+          <span class="filter-label">Trạng thái:</span>
+          <div class="chip-group" id="statusFilterGroup">
+            <button type="button" class="filter-chip active" data-status="all">🌈 Tất cả trạng thái</button>
+            <button type="button" class="filter-chip" data-status="favorite">💖 Chỉ truyện yêu thích</button>
+            <button type="button" class="filter-chip" data-status="unread">🌱 Chưa đọc</button>
+            <button type="button" class="filter-chip" data-status="reading">📖 Đang đọc</button>
+            <button type="button" class="filter-chip" data-status="completed">🎀 Hoàn thành</button>
+          </div>
+        </div>
+
+        <!-- 4 Word Count Milestones -->
+        <div class="filter-row">
+          <span class="filter-label">Độ dài từ:</span>
+          <div class="chip-group" id="wordFilterGroup">
+            <button type="button" class="filter-chip active" data-words="all">Tất cả mốc từ</button>
+            <button type="button" class="filter-chip" data-words="under5k">Dưới 5.000 từ</button>
+            <button type="button" class="filter-chip" data-words="under10k">Dưới 10.000 từ</button>
+            <button type="button" class="filter-chip" data-words="under20k">Dưới 20.000 từ</button>
+            <button type="button" class="filter-chip" data-words="over20k">Trên 20.000 từ</button>
+          </div>
+        </div>
+
+        <!-- Quick Tag Filter Cloud -->
+        <div class="tag-cloud-bar" id="tagCloudBar">
+          <span class="filter-label">Tag nhanh:</span>
+          <div class="chip-group" id="tagChipsContainer"></div>
+          <button type="button" class="reset-filters-btn" id="resetFiltersBtn" style="display:none;">Đặt lại bộ lọc</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Count Bar -->
+    <div class="results-header">
+      <span id="resultsSummary">Hiển thị 0 truyện</span>
+      <span id="activeFilterHint" style="color: var(--accent-text); font-weight: 500;"></span>
+    </div>
+
+    <!-- Story Cards Grid -->
+    <section class="story-grid" id="storyGrid" aria-live="polite"></section>
+  </main>
+
+  <!-- Add / Edit Story Modal -->
+  <div class="modal-backdrop" id="storyModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="storyModalTitle">🍓 Thêm truyện mới</h2>
+        <button type="button" class="modal-close" id="closeStoryModalBtn">✕</button>
+      </div>
+
+      <form id="storyForm" class="form-grid">
+        <input type="hidden" id="storyId" />
+
+        <div class="form-group">
+          <label for="storyTitle">Tên truyện *</label>
+          <input type="text" id="storyTitle" class="form-control" placeholder="Nhập tên fic / truyện..." required />
+        </div>
+
+        <div class="form-group">
+          <label for="storyUrl">Link truyện (AO3, Wattpad, WordPress, Google Docs...) *</label>
+          <input type="url" id="storyUrl" class="form-control" placeholder="https://..." required />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Phân loại mục *</label>
+            <div class="radio-pills" id="categoryPills">
+              <button type="button" class="radio-pill selected" data-val="General">🌿 General</button>
+              <button type="button" class="radio-pill" data-val="R18">🔞 R18</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="storyStatus">Trạng thái đọc</label>
+            <select id="storyStatus" class="form-control">
+              <option value="unread">🌱 Chưa đọc</option>
+              <option value="reading">📖 Đang đọc</option>
+              <option value="completed">🎀 Hoàn thành</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="storyWordBucket">Mốc số từ</label>
+            <select id="storyWordBucket" class="form-control">
+              <option value="under5k">Dưới 5.000 từ</option>
+              <option value="under10k">Dưới 10.000 từ</option>
+              <option value="under20k">Dưới 20.000 từ</option>
+              <option value="over20k">Trên 20.000 từ</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="storyExactWords">Số từ cụ thể (tuỳ chọn)</label>
+            <input type="number" id="storyExactWords" class="form-control" min="0" step="100" placeholder="VD: 8500 (tự chọn mốc)" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="storyTags">Tags (ngăn cách bằng dấu phẩy)</label>
+          <input type="text" id="storyTags" class="form-control" placeholder="VD: Slow Burn, Hurt/Comfort, HE, Thanh xuân..." />
+        </div>
+
+        <div class="form-group">
+          <label for="storySummary">Tóm tắt nội dung ngắn / Ghi chú</label>
+          <textarea id="storySummary" class="form-control" placeholder="Note nhanh cốt truyện, couple hoặc chi tiết cần nhớ..."></textarea>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="storyFavorite" />
+          <span>💖 Đánh dấu vào danh sách truyện yêu thích</span>
+        </label>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-danger" id="deleteStoryBtn" style="display:none;">Xóa truyện</button>
+          <button type="button" class="btn-secondary" id="cancelStoryModalBtn">Hủy</button>
+          <button type="submit" class="btn-primary">Lưu truyện</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- GitHub Gist Sync & Backup Modal -->
+  <div class="modal-backdrop" id="syncModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">☁️ Đồng bộ đa thiết bị (GitHub Gist)</h2>
+        <button type="button" class="modal-close" id="closeSyncModalBtn">✕</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="info-callout">
+          Dùng <strong>GitHub Personal Access Token</strong> (chỉ cần quyền <code>gist</code>) để đồng bộ toàn bộ danh sách truyện giữa máy tính và điện thoại. Nếu để trống <strong>Gist ID</strong>, hệ thống sẽ tự tạo một Gist bí mật mới khi bạn bấm Đẩy dữ liệu lên.
+        </div>
+
+        <div class="form-group">
+          <label for="gistTokenInput">GitHub Token (ghp_... hoặc github_pat_...)</label>
+          <input type="password" id="gistTokenInput" class="form-control" placeholder="Dán token GitHub của bạn..." autocomplete="off" />
+        </div>
+
+        <div class="form-group">
+          <label for="gistIdInput">Gist ID (Nhập mã Gist có sẵn trên thiết bị khác để tải về)</label>
+          <input type="text" id="gistIdInput" class="form-control" placeholder="VD: a1b2c3d4e5f6g7h8i9j0..." />
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="autoSyncCheckbox" />
+          <span>Tự động đồng bộ lên Gist mỗi khi thêm / sửa / xóa truyện</span>
+        </label>
+
+        <div id="syncStatusBox" style="font-size:12.5px; color:var(--text-secondary);"></div>
+
+        <div class="sync-actions-grid">
+          <button type="button" class="btn-primary" id="pushGistBtn">⬆️ Đẩy dữ liệu lên Gist</button>
+          <button type="button" class="icon-btn" id="pullGistBtn" style="height:38px;">⬇️ Kéo dữ liệu từ Gist</button>
+        </div>
+
+        <div style="border-top:1px solid var(--border-subtle); padding-top:12px; margin-top:4px;">
+          <div style="font-size:12.5px; font-weight:600; color:var(--text-secondary); margin-bottom:8px;">Sao lưu thủ công (File JSON)</div>
+          <div class="sync-actions-grid">
+            <button type="button" class="icon-btn" id="exportJsonBtn" style="height:36px;">📥 Xuất file JSON</button>
+            <button type="button" class="icon-btn" id="importJsonBtn" style="height:36px;">📤 Nhập file JSON</button>
+            <input type="file" id="importJsonFile" accept=".json,application/json" style="display:none;" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'ichi_igo_studio_stories_v1';
+      const PREFS_KEY = 'ichi_igo_studio_prefs_v1';
+      const GIST_FILENAME = 'ichi-igo-studio-library.json';
+
+      const STATUS_META = {
+        unread: { icon: '🌱', label: 'Chưa đọc' },
+        reading: { icon: '📖', label: 'Đang đọc' },
+        completed: { icon: '🎀', label: 'Hoàn thành' }
+      };
+
+      const WORD_BUCKET_META = {
+        under5k: 'Dưới 5.000 từ',
+        under10k: 'Dưới 10.000 từ',
+        under20k: 'Dưới 20.000 từ',
+        over20k: 'Trên 20.000 từ'
+      };
+
+      const DEFAULT_STORIES = [
+        {
+          id: 'sample_1',
+          title: 'Dưới Tán Anh Đào Tháng Tư',
+          url: 'https://archiveofourown.org/',
+          category: 'General',
+          wordBucket: 'under10k',
+          exactWords: 8400,
+          tags: ['Thanh xuân', 'Slow Burn', 'Chữa lành', 'HE'],
+          summary: 'Cuộc gặp gỡ tình cờ tại ga tàu nhỏ vùng ngoại ô khiến hai người vốn sống khép kín dần mở lòng qua những lá thư viết tay mỗi cuối tuần.',
+          status: 'completed',
+          favorite: true,
+          createdAt: Date.now() - 86400000 * 3,
+          updatedAt: Date.now() - 86400000 * 2
+        },
+        {
+          id: 'sample_2',
+          title: 'Nửa Đêm Ở Tiệm Cà Phê Mèo',
+          url: 'https://archiveofourown.org/',
+          category: 'General',
+          wordBucket: 'under5k',
+          exactWords: 4200,
+          tags: ['Oneshot', 'Fluff', 'Hiện đại', 'Ngọt ngào'],
+          summary: 'Oneshot nhẹ nhàng xoay quanh anh chàng pha chế hay thức khuya và vị khách quen luôn gọi một ly cacao nóng vào đúng 11 giờ đêm.',
+          status: 'reading',
+          favorite: false,
+          createdAt: Date.now() - 86400000 * 2,
+          updatedAt: Date.now() - 86400000
+        },
+        {
+          id: 'sample_3',
+          title: 'Bản Giao Hưởng Dưới Ánh Trăng Đỏ',
+          url: 'https://archiveofourown.org/',
+          category: 'R18',
+          wordBucket: 'over20k',
+          exactWords: 26500,
+          tags: ['Dark Romance', 'Trường thiên', 'Căng thẳng', 'SE/OE'],
+          summary: 'Câu chuyện dài kỳ lấy bối cảnh châu Âu thế kỷ 19 về giao ước bí mật giữa nghệ sĩ dương cầm và người bảo trợ bí ẩn của anh.',
+          status: 'unread',
+          favorite: true,
+          createdAt: Date.now() - 86400000,
+          updatedAt: Date.now() - 3600000
+        }
+      ];
+
+      let state = {
+        stories: [],
+        prefs: {
+          mode: 'light',
+          mood: 'pink',
+          gistToken: '',
+          gistId: '',
+          autoSync: false,
+          lastSyncAt: ''
+        },
+        filters: {
+          section: 'all',
+          status: 'all',
+          wordBucket: 'all',
+          tag: 'all',
+          search: '',
+          sort: 'newest'
+        },
+        selectedCategoryInModal: 'General',
+        expandedSummaries: {}
+      };
+
+      function readStorage(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function writeStorage(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      function showToast(message) {
+        const container = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(8px)';
+          el.style.transition = 'all 0.2s ease';
+          setTimeout(() => el.remove(), 220);
+        }, 2800);
+      }
+
+      function init() {
+        const savedPrefs = readStorage(PREFS_KEY, null);
+        if (savedPrefs) {
+          state.prefs = { ...state.prefs, ...savedPrefs };
+        }
+
+        const savedStories = readStorage(STORAGE_KEY, null);
+        if (Array.isArray(savedStories)) {
+          state.stories = savedStories;
+        } else {
+          state.stories = DEFAULT_STORIES;
+          writeStorage(STORAGE_KEY, state.stories);
+        }
+
+        applyTheme();
+        updateSyncIndicator();
+        bindEvents();
+        renderAll();
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute('data-mode', state.prefs.mode);
+        document.documentElement.setAttribute('data-mood', state.prefs.mood);
+
+        const modeIcon = document.getElementById('modeIcon');
+        const modeText = document.getElementById('modeText');
+        if (state.prefs.mode === 'dark') {
+          modeIcon.textContent = '☀️';
+          modeText.textContent = 'Sáng';
+        } else {
+          modeIcon.textContent = '🌙';
+          modeText.textContent = 'Tối';
+        }
+
+        document.querySelectorAll('.mood-dot').forEach(dot => {
+          dot.classList.toggle('active', dot.dataset.mood === state.prefs.mood);
+        });
+      }
+
+      function savePrefs() {
+        writeStorage(PREFS_KEY, state.prefs);
+      }
+
+      function saveStories(triggerAutoSync = true) {
+        writeStorage(STORAGE_KEY, state.stories);
+        renderAll();
+        if (triggerAutoSync && state.prefs.autoSync && state.prefs.gistToken) {
+          pushToGist(true);
+        }
+      }
+
+      function bucketFromWordCount(num) {
+        if (!num || isNaN(num)) return null;
+        if (num < 5000) return 'under5k';
+        if (num < 10000) return 'under10k';
+        if (num < 20000) return 'under20k';
+        return 'over20k';
+      }
+
+      function formatWordDisplay(story) {
+        const bucketText = WORD_BUCKET_META[story.wordBucket] || 'Dưới 5.000 từ';
+        if (story.exactWords && Number(story.exactWords) > 0) {
+          return `${Number(story.exactWords).toLocaleString('vi-VN')} từ · ${bucketText}`;
+        }
+        return bucketText;
+      }
+
+      function extractDomain(url) {
+        if (!url) return '';
+        try {
+          const u = new URL(url);
+          return u.hostname.replace(/^www\./, '');
+        } catch (e) {
+          return url;
+        }
+      }
+
+      function normalizeUrl(raw) {
+        const trimmed = (raw || '').trim();
+        if (!trimmed) return '';
+        if (/^https?:\/\//i.test(trimmed)) return trimmed;
+        return 'https://' + trimmed;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getFilteredStories() {
+        const { section, status, wordBucket, tag, search, sort } = state.filters;
+        const q = search.trim().toLowerCase();
+
+        let list = state.stories.filter(s => {
+          if (section !== 'all' && s.category !== section) return false;
+
+          if (status === 'favorite') {
+            if (!s.favorite) return false;
+          } else if (status !== 'all') {
+            if (s.status !== status) return false;
+          }
+
+          if (wordBucket !== 'all' && s.wordBucket !== wordBucket) return false;
+
+          if (tag !== 'all') {
+            const hasTag = (s.tags || []).some(t => t.toLowerCase() === tag.toLowerCase());
+            if (!hasTag) return false;
+          }
+
+          if (q) {
+            const haystack = [
+              s.title,
+              s.summary,
+              s.url,
+              ...(s.tags || [])
+            ].join(' ').toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+
+          return true;
+        });
+
+        list.sort((a, b) => {
+          if (sort === 'newest') return (b.createdAt || 0) - (a.createdAt || 0);
+          if (sort === 'updated') return (b.updatedAt || 0) - (a.updatedAt || 0);
+          if (sort === 'title_asc') return (a.title || '').localeCompare(b.title || '', 'vi');
+          if (sort === 'words_asc') return getNumericWords(a) - getNumericWords(b);
+          if (sort === 'words_desc') return getNumericWords(b) - getNumericWords(a);
+          return 0;
+        });
+
+        return list;
+      }
+
+      function getNumericWords(s) {
+        if (s.exactWords && Number(s.exactWords) > 0) return Number(s.exactWords);
+        const map = { under5k: 2500, under10k: 7500, under20k: 15000, over20k: 25000 };
+        return map[s.wordBucket] || 0;
+      }
+
+      function renderAll() {
+        renderCountsAndStats();
+        renderTagCloud();
+        renderStories();
+      }
+
+      function renderCountsAndStats() {
+        const all = state.stories;
+        const genCount = all.filter(s => s.category === 'General').length;
+        const r18Count = all.filter(s => s.category === 'R18').length;
+
+        document.getElementById('countAll').textContent = all.length;
+        document.getElementById('countGeneral').textContent = genCount;
+        document.getElementById('countR18').textContent = r18Count;
+
+        document.getElementById('statFav').textContent = all.filter(s => s.favorite).length;
+        document.getElementById('statReading').textContent = all.filter(s => s.status === 'reading').length;
+        document.getElementById('statCompleted').textContent = all.filter(s => s.status === 'completed').length;
+
+        document.querySelectorAll('.section-tab').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.section === state.filters.section);
+        });
+
+        document.querySelectorAll('#statusFilterGroup .filter-chip').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.status === state.filters.status);
+        });
+
+        document.querySelectorAll('#wordFilterGroup .filter-chip').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.words === state.filters.wordBucket);
+        });
+
+        const hasActiveFilter =
+          state.filters.section !== 'all' ||
+          state.filters.status !== 'all' ||
+          state.filters.wordBucket !== 'all' ||
+          state.filters.tag !== 'all' ||
+          state.filters.search.trim() !== '';
+
+        document.getElementById('resetFiltersBtn').style.display = hasActiveFilter ? 'inline-block' : 'none';
+      }
+
+      function renderTagCloud() {
+        const tagCounts = {};
+        state.stories.forEach(s => {
+          if (state.filters.section !== 'all' && s.category !== state.filters.section) return;
+          (s.tags || []).forEach(t => {
+            const clean = t.trim();
+            if (!clean) return;
+            tagCounts[clean] = (tagCounts[clean] || 0) + 1;
+          });
+        });
+
+        const sortedTags = Object.entries(tagCounts)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 18);
+
+        const container = document.getElementById('tagChipsContainer');
+        if (sortedTags.length === 0) {
+          container.innerHTML = '<span style="font-size:12px; color:var(--text-muted);">Chưa có tag nào</span>';
+          return;
+        }
+
+        container.innerHTML = sortedTags.map(([tag, count]) => {
+          const active = state.filters.tag.toLowerCase() === tag.toLowerCase() ? 'active' : '';
+          return `<button type="button" class="tag-filter-pill ${active}" data-tag="${escapeHtml(tag)}">#${escapeHtml(tag)} (${count})</button>`;
+        }).join('');
+      }
+
+      function renderStories() {
+        const filtered = getFilteredStories();
+        const grid = document.getElementById('storyGrid');
+        const summaryEl = document.getElementById('resultsSummary');
+        const hintEl = document.getElementById('activeFilterHint');
+
+        summaryEl.textContent = `Hiển thị ${filtered.length} / ${state.stories.length} truyện`;
+
+        const hints = [];
+        if (state.filters.section !== 'all') hints.push(`Mục: ${state.filters.section}`);
+        if (state.filters.wordBucket !== 'all') hints.push(WORD_BUCKET_META[state.filters.wordBucket]);
+        if (state.filters.tag !== 'all') hints.push(`Tag: #${state.filters.tag}`);
+        hintEl.textContent = hints.join(' · ');
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon">🍓</div>
+              <div class="empty-title">Không tìm thấy truyện phù hợp</div>
+              <div class="empty-desc">Thử đổi điều kiện lọc hoặc nhấn nút "Thêm truyện" để lưu link fic yêu thích của bạn vào Ichi-Igo Studio nhé!</div>
+              <button type="button" class="btn-primary" id="emptyAddBtn">＋ Thêm truyện đầu tiên</button>
+            </div>
+          `;
+          const emptyBtn = document.getElementById('emptyAddBtn');
+          if (emptyBtn) emptyBtn.addEventListener('click', () => openStoryModal());
+          return;
+        }
+
+        grid.innerHTML = filtered.map(story => {
+          const st = STATUS_META[story.status] || STATUS_META.unread;
+          const catClass = story.category === 'R18' ? 'r18' : 'general';
+          const catLabel = story.category === 'R18' ? '🔞 R18' : '🌿 General';
+          const favClass = story.favorite ? 'fav-active' : '';
+          const favIcon = story.favorite ? '❤️' : '🤍';
+          const domain = extractDomain(story.url);
+          const isExpanded = !!state.expandedSummaries[story.id];
+          const summaryText = (story.summary || '').trim();
+          const showExpand = summaryText.length > 135;
+
+          const titleHtml = story.url
+            ? `<a href="${escapeHtml(story.url)}" target="_blank" rel="noopener noreferrer" class="story-title-link" title="Mở link truyện: ${escapeHtml(story.url)}">
+                <span>${escapeHtml(story.title)}</span>
+                <span class="ext-arrow" aria-hidden="true">↗</span>
+              </a>`
+            : `<div class="story-title-nolink">${escapeHtml(story.title)}</div>`;
+
+          const tagsHtml = (story.tags && story.tags.length > 0)
+            ? `<div class="story-tags">
+                ${story.tags.map(t => `<span class="story-tag" data-tag="${escapeHtml(t)}">#${escapeHtml(t)}</span>`).join('')}
+              </div>`
+            : '';
+
+          const summaryHtml = summaryText
+            ? `<div class="story-summary ${isExpanded ? 'expanded' : ''}">${escapeHtml(summaryText)}</div>
+               ${showExpand ? `<button type="button" class="expand-summary-btn" data-action="expand" data-id="${story.id}">${isExpanded ? 'Thu gọn' : 'Xem thêm...'}</button>` : ''}`
+            : `<div class="story-summary" style="font-style:italic; opacity:0.65;">Chưa có tóm tắt nội dung.</div>`;
+
+          return `
+            <article class="story-card" data-id="${story.id}">
+              <div>
+                <div class="card-top-meta">
+                  <div class="badges-left">
+                    <span class="badge-category ${catClass}">${catLabel}</span>
+                    <span class="badge-words">${escapeHtml(formatWordDisplay(story))}</span>
+                  </div>
+                  <div class="card-quick-actions">
+                    <button type="button" class="card-icon-btn ${favClass}" data-action="favorite" data-id="${story.id}" title="Yêu thích">${favIcon}</button>
+                    <button type="button" class="card-icon-btn" data-action="edit" data-id="${story.id}" title="Chỉnh sửa truyện & link">✏️</button>
+                  </div>
+                </div>
+
+                <div style="margin-top:8px;">
+                  ${titleHtml}
+                </div>
+
+                ${tagsHtml}
+                ${summaryHtml}
+              </div>
+
+              <div class="card-footer">
+                <button type="button" class="status-pill-select" data-action="cycle-status" data-id="${story.id}" title="Bấm để đổi nhanh trạng thái đọc">
+                  <span>${st.icon}</span>
+                  <span>${st.label}</span>
+                </button>
+                <span class="card-domain" title="${escapeHtml(story.url)}">${escapeHtml(domain)}</span>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function openStoryModal(storyId = null) {
+        const modal = document.getElementById('storyModal');
+        const form = document.getElementById('storyForm');
+        form.reset();
+
+        const deleteBtn = document.getElementById('deleteStoryBtn');
+        const titleEl = document.getElementById('storyModalTitle');
+
+        if (storyId) {
+          const s = state.stories.find(item => item.id === storyId);
+          if (!s) return;
+          titleEl.textContent = '✏️ Chỉnh sửa thông tin truyện';
+          document.getElementById('storyId').value = s.id;
+          document.getElementById('storyTitle').value = s.title || '';
+          document.getElementById('storyUrl').value = s.url || '';
+          document.getElementById('storyStatus').value = s.status || 'unread';
+          document.getElementById('storyWordBucket').value = s.wordBucket || 'under5k';
+          document.getElementById('storyExactWords').value = s.exactWords || '';
+          document.getElementById('storyTags').value = (s.tags || []).join(', ');
+          document.getElementById('storySummary').value = s.summary || '';
+          document.getElementById('storyFavorite').checked = !!s.favorite;
+          setModalCategory(s.category || 'General');
+          deleteBtn.style.display = 'inline-flex';
+        } else {
+          titleEl.textContent = '🍓 Thêm truyện mới';
+          document.getElementById('storyId').value = '';
+          const defaultCat = state.filters.section === 'R18' ? 'R18' : 'General';
+          setModalCategory(defaultCat);
+          deleteBtn.style.display = 'none';
+        }
+
+        modal.classList.add('open');
+        setTimeout(() => document.getElementById('storyTitle').focus(), 60);
+      }
+
+      function closeStoryModal() {
+        document.getElementById('storyModal').classList.remove('open');
+      }
+
+      function setModalCategory(cat) {
+        state.selectedCategoryInModal = cat;
+        document.querySelectorAll('#categoryPills .radio-pill').forEach(btn => {
+          btn.classList.toggle('selected', btn.dataset.val === cat);
+        });
+      }
+
+      function openSyncModal() {
+        document.getElementById('gistTokenInput').value = state.prefs.gistToken || '';
+        document.getElementById('gistIdInput').value = state.prefs.gistId || '';
+        document.getElementById('autoSyncCheckbox').checked = !!state.prefs.autoSync;
+        updateSyncModalText();
+        document.getElementById('syncModal').classList.add('open');
+      }
+
+      function closeSyncModal() {
+        document.getElementById('syncModal').classList.remove('open');
+      }
+
+      function updateSyncModalText(customMsg = '') {
+        const box = document.getElementById('syncStatusBox');
+        if (customMsg) {
+          box.textContent = customMsg;
+          return;
+        }
+        if (state.prefs.lastSyncAt) {
+          box.textContent = `Lần đồng bộ gần nhất: ${state.prefs.lastSyncAt}`;
+        } else {
+          box.textContent = 'Chưa kết nối Gist. Dữ liệu hiện đang lưu an toàn trên trình duyệt này.';
+        }
+      }
+
+      function updateSyncIndicator(status = null) {
+        const dot = document.getElementById('syncDot');
+        const label = document.getElementById('syncLabel');
+        dot.className = 'sync-dot';
+
+        if (status === 'syncing') {
+          dot.classList.add('syncing');
+          label.textContent = 'Đang đồng bộ...';
+        } else if (status === 'error') {
+          dot.classList.add('error');
+          label.textContent = 'Lỗi Gist';
+        } else if (state.prefs.gistToken && state.prefs.gistId) {
+          dot.classList.add('connected');
+          label.textContent = 'Đã kết nối Gist';
+        } else {
+          label.textContent = 'Gist Sync';
+        }
+      }
+
+      async function pushToGist(silent = false) {
+        const token = document.getElementById('gistTokenInput').value.trim() || state.prefs.gistToken;
+        let gistId = document.getElementById('gistIdInput').value.trim() || state.prefs.gistId;
+        const autoSync = document.getElementById('autoSyncCheckbox').checked;
+
+        if (!token) {
+          if (!silent) showToast('⚠️ Vui lòng nhập GitHub Token trước khi đồng bộ.');
+          return;
+        }
+
+        state.prefs.gistToken = token;
+        state.prefs.gistId = gistId;
+        state.prefs.autoSync = autoSync;
+        savePrefs();
+
+        updateSyncIndicator('syncing');
+        if (!silent) updateSyncModalText('Đang tải danh sách truyện lên GitHub Gist...');
+
+        const payload = {
+          description: 'Ichi-Igo Studio - Fanfic & Story Tracker Sync Data',
+          public: false,
+          files: {
+            [GIST_FILENAME]: {
+              content: JSON.stringify({
+                app: 'Ichi-Igo Studio',
+                version: 1,
+                updatedAt: new Date().toISOString(),
+                stories: state.stories
+              }, null, 2)
+            }
+          }
+        };
+
+        try {
+          const url = gistId
+            ? `https://api.github.com/gists/${encodeURIComponent(gistId)}`
+            : 'https://api.github.com/gists';
+          const method = gistId ? 'PATCH' : 'POST';
+
+          const res = await fetch(url, {
+            method,
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Accept': 'application/vnd.github+json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+          }
+
+          const data = await res.json();
+          if (data && data.id) {
+            state.prefs.gistId = data.id;
+            document.getElementById('gistIdInput').value = data.id;
+          }
+          state.prefs.lastSyncAt = new Date().toLocaleString('vi-VN');
+          savePrefs();
+          updateSyncIndicator('connected');
+          updateSyncModalText(`✅ Đã đẩy ${state.stories.length} truyện lên Gist thành công (${state.prefs.lastSyncAt}).`);
+          if (!silent) showToast('☁️ Đã đồng bộ lên GitHub Gist!');
+        } catch (err) {
+          updateSyncIndicator('error');
+          updateSyncModalText(`❌ Không thể đồng bộ Gist (${err.message}). Kiểm tra lại Token hoặc Gist ID.`);
+          if (!silent) showToast('❌ Lỗi kết nối GitHub Gist.');
+        }
+      }
+
+      async function pullFromGist() {
+        const token = document.getElementById('gistTokenInput').value.trim() || state.prefs.gistToken;
+        const gistId = document.getElementById('gistIdInput').value.trim() || state.prefs.gistId;
+        const autoSync = document.getElementById('autoSyncCheckbox').checked;
+
+        if (!token || !gistId) {
+          showToast('⚠️ Cần có cả GitHub Token và Gist ID để kéo dữ liệu về.');
+          return;
+        }
+
+        state.prefs.gistToken = token;
+        state.prefs.gistId = gistId;
+        state.prefs.autoSync = autoSync;
+        savePrefs();
+
+        updateSyncIndicator('syncing');
+        updateSyncModalText('Đang tải dữ liệu từ GitHub Gist...');
+
+        try {
+          const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Accept': 'application/vnd.github+json'
+            }
+          });
+
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+          const data = await res.json();
+          const fileObj = data.files && (data.files[GIST_FILENAME] || Object.values(data.files)[0]);
+          if (!fileObj || !fileObj.content) {
+            throw new Error('Gist không chứa dữ liệu hợp lệ');
+          }
+
+          const parsed = JSON.parse(fileObj.content);
+          const remoteStories = Array.isArray(parsed) ? parsed : parsed.stories;
+          if (!Array.isArray(remoteStories)) {
+            throw new Error('Định dạng danh sách truyện không hợp lệ');
+          }
+
+          state.stories = remoteStories;
+          state.prefs.lastSyncAt = new Date().toLocaleString('vi-VN');
+          savePrefs();
+          saveStories(false);
+          updateSyncIndicator('connected');
+          updateSyncModalText(`✅ Đã tải về ${remoteStories.length} truyện từ Gist (${state.prefs.lastSyncAt}).`);
+          showToast(`⬇️ Đã đồng bộ ${remoteStories.length} truyện từ Gist!`);
+        } catch (err) {
+          updateSyncIndicator('error');
+          updateSyncModalText(`❌ Lỗi khi tải từ Gist (${err.message}).`);
+          showToast('❌ Không thể tải dữ liệu từ Gist.');
+        }
+      }
+
+      function bindEvents() {
+        document.getElementById('modeToggleBtn').addEventListener('click', () => {
+          state.prefs.mode = state.prefs.mode === 'light' ? 'dark' : 'light';
+          savePrefs();
+          applyTheme();
+        });
+
+        document.querySelectorAll('.mood-dot').forEach(dot => {
+          dot.addEventListener('click', () => {
+            state.prefs.mood = dot.dataset.mood;
+            savePrefs();
+            applyTheme();
+          });
+        });
+
+        document.querySelectorAll('.section-tab').forEach(tab => {
+          tab.addEventListener('click', () => {
+            state.filters.section = tab.dataset.section;
+            state.filters.tag = 'all';
+            renderAll();
+          });
+        });
+
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        searchInput.addEventListener('input', () => {
+          state.filters.search = searchInput.value;
+          clearSearchBtn.classList.toggle('visible', searchInput.value.length > 0);
+          renderStories();
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+          searchInput.value = '';
+          state.filters.search = '';
+          clearSearchBtn.classList.remove('visible');
+          renderStories();
+        });
+
+        document.getElementById('sortSelect').addEventListener('change', (e) => {
+          state.filters.sort = e.target.value;
+          renderStories();
+        });
+
+        document.getElementById('statusFilterGroup').addEventListener('click', (e) => {
+          const btn = e.target.closest('.filter-chip');
+          if (!btn) return;
+          state.filters.status = btn.dataset.status;
+          renderAll();
+        });
+
+        document.getElementById('wordFilterGroup').addEventListener('click', (e) => {
+          const btn = e.target.closest('.filter-chip');
+          if (!btn) return;
+          state.filters.wordBucket = btn.dataset.words;
+          renderAll();
+        });
+
+        document.getElementById('tagChipsContainer').addEventListener('click', (e) => {
+          const pill = e.target.closest('.tag-filter-pill');
+          if (!pill) return;
+          const clickedTag = pill.dataset.tag;
+          state.filters.tag = (state.filters.tag.toLowerCase() === clickedTag.toLowerCase()) ? 'all' : clickedTag;
+          renderAll();
+        });
+
+        document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+          state.filters.section = 'all';
+          state.filters.status = 'all';
+          state.filters.wordBucket = 'all';
+          state.filters.tag = 'all';
+          state.filters.search = '';
+          searchInput.value = '';
+          clearSearchBtn.classList.remove('visible');
+          renderAll();
+        });
+
+        document.getElementById('storyGrid').addEventListener('click', (e) => {
+          const tagEl = e.target.closest('.story-tag');
+          if (tagEl) {
+            const t = tagEl.dataset.tag;
+            state.filters.tag = (state.filters.tag.toLowerCase() === t.toLowerCase()) ? 'all' : t;
+            renderAll();
+            return;
+          }
+
+          const actionBtn = e.target.closest('[data-action]');
+          if (!actionBtn) return;
+
+          const action = actionBtn.dataset.action;
+          const id = actionBtn.dataset.id;
+          const idx = state.stories.findIndex(s => s.id === id);
+          if (idx === -1) return;
+
+          if (action === 'favorite') {
+            state.stories[idx].favorite = !state.stories[idx].favorite;
+            state.stories[idx].updatedAt = Date.now();
+            saveStories();
+            showToast(state.stories[idx].favorite ? '💖 Đã thêm vào truyện yêu thích' : '🤍 Đã bỏ yêu thích');
+          } else if (action === 'edit') {
+            openStoryModal(id);
+          } else if (action === 'cycle-status') {
+            const order = ['unread', 'reading', 'completed'];
+            const currentIdx = order.indexOf(state.stories[idx].status);
+            const nextStatus = order[(currentIdx + 1) % order.length];
+            state.stories[idx].status = nextStatus;
+            state.stories[idx].updatedAt = Date.now();
+            saveStories();
+            showToast(`${STATUS_META[nextStatus].icon} Trạng thái: ${STATUS_META[nextStatus].label}`);
+          } else if (action === 'expand') {
+            state.expandedSummaries[id] = !state.expandedSummaries[id];
+            renderStories();
+          }
+        });
+
+        document.getElementById('openAddModalBtn').addEventListener('click', () => openStoryModal());
+        document.getElementById('closeStoryModalBtn').addEventListener('click', closeStoryModal);
+        document.getElementById('cancelStoryModalBtn').addEventListener('click', closeStoryModal);
+
+        document.getElementById('storyModal').addEventListener('click', (e) => {
+          if (e.target.id === 'storyModal') closeStoryModal();
+        });
+
+        document.getElementById('categoryPills').addEventListener('click', (e) => {
+          const pill = e.target.closest('.radio-pill');
+          if (!pill) return;
+          setModalCategory(pill.dataset.val);
+        });
+
+        document.getElementById('storyExactWords').addEventListener('input', (e) => {
+          const val = parseInt(e.target.value, 10);
+          const autoBucket = bucketFromWordCount(val);
+          if (autoBucket) {
+            document.getElementById('storyWordBucket').value = autoBucket;
+          }
+        });
+
+        document.getElementById('storyForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const id = document.getElementById('storyId').value;
+          const title = document.getElementById('storyTitle').value.trim();
+          const url = normalizeUrl(document.getElementById('storyUrl').value);
+          const category = state.selectedCategoryInModal;
+          const status = document.getElementById('storyStatus').value;
+          const exactWordsRaw = document.getElementById('storyExactWords').value.trim();
+          const exactWords = exactWordsRaw ? parseInt(exactWordsRaw, 10) : null;
+          const wordBucket = document.getElementById('storyWordBucket').value;
+          const tags = document.getElementById('storyTags').value
+            .split(',')
+            .map(t => t.trim())
+            .filter(Boolean);
+          const summary = document.getElementById('storySummary').value.trim();
+          const favorite = document.getElementById('storyFavorite').checked;
+
+          if (!title) return;
+
+          if (id) {
+            const idx = state.stories.findIndex(s => s.id === id);
+            if (idx !== -1) {
+              state.stories[idx] = {
+                ...state.stories[idx],
+                title,
+                url,
+                category,
+                status,
+                exactWords,
+                wordBucket,
+                tags,
+                summary,
+                favorite,
+                updatedAt: Date.now()
+              };
+            }
+            showToast('✨ Đã cập nhật truyện!');
+          } else {
+            state.stories.unshift({
+              id: 'story_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+              title,
+              url,
+              category,
+              status,
+              exactWords,
+              wordBucket,
+              tags,
+              summary,
+              favorite,
+              createdAt: Date.now(),
+              updatedAt: Date.now()
+            });
+            showToast('🍓 Đã thêm truyện mới vào kho!');
+          }
+
+          closeStoryModal();
+          saveStories();
+        });
+
+        document.getElementById('deleteStoryBtn').addEventListener('click', () => {
+          const id = document.getElementById('storyId').value;
+          if (!id) return;
+          state.stories = state.stories.filter(s => s.id !== id);
+          closeStoryModal();
+          saveStories();
+          showToast('🗑️ Đã xóa truyện khỏi danh sách.');
+        });
+
+        document.getElementById('openSyncBtn').addEventListener('click', openSyncModal);
+        document.getElementById('closeSyncModalBtn').addEventListener('click', closeSyncModal);
+        document.getElementById('syncModal').addEventListener('click', (e) => {
+          if (e.target.id === 'syncModal') closeSyncModal();
+        });
+
+        document.getElementById('autoSyncCheckbox').addEventListener('change', (e) => {
+          state.prefs.autoSync = e.target.checked;
+          state.prefs.gistToken = document.getElementById('gistTokenInput').value.trim();
+          state.prefs.gistId = document.getElementById('gistIdInput').value.trim();
+          savePrefs();
+          updateSyncIndicator();
+        });
+
+        document.getElementById('pushGistBtn').addEventListener('click', () => pushToGist(false));
+        document.getElementById('pullGistBtn').addEventListener('click', pullFromGist);
+
+        document.getElementById('exportJsonBtn').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state.stories, null, 2)], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `ichi-igo-studio-backup-${new Date().toISOString().slice(0, 10)}.json`;
+          a.click();
+          URL.revokeObjectURL(a.href);
+          showToast('📥 Đã tải xuống file sao lưu JSON!');
+        });
+
+        document.getElementById('importJsonBtn').addEventListener('click', () => {
+          document.getElementById('importJsonFile').click();
+        });
+
+        document.getElementById('importJsonFile').addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              const list = Array.isArray(parsed) ? parsed : parsed.stories;
+              if (!Array.isArray(list)) throw new Error('Invalid JSON');
+              state.stories = list;
+              saveStories();
+              showToast(`📤 Đã nhập thành công ${list.length} truyện!`);
+              closeSyncModal();
+            } catch (err) {
+              showToast('❌ File JSON không đúng định dạng.');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeStoryModal();
+            closeSyncModal();
+          }
+        });
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
